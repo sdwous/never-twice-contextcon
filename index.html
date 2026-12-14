@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Never Twice — ContextCon</title>
+<style>:root{--bg:#0b1020;--card:#141a30;--line:#2a3357;--tx:#e8ecff;--mut:#9aa6d6;--acc:#7c5cff;--ok:#2ee6a8;--warn:#ffb454}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui;background:var(--bg);color:var(--tx)}header,main{max-width:1080px;margin:auto;padding:20px}
+h1{font-size:2.3rem;margin:.2em 0}.sub{color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.big{font-size:2rem;font-weight:800}
+button,input,select{background:#1b2342;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:9px 13px}button{cursor:pointer}button:hover{border-color:var(--ok)}
+.tag{display:inline-block;border:1px solid var(--acc);color:#c9bcff;border-radius:99px;padding:2px 10px}.ok{color:var(--ok)}.warn{color:var(--warn)}code{color:#c9bcff}
+li{margin:.35em 0}.trace{font:13px ui-monospace,monospace;white-space:pre-wrap}</style></head><body>
+<header><span class="tag">ContextCon · Theme 02 Never Solve It Twice + 07 Show Your Work + 08 Fewer Tokens</span>
+<h1>🧠 Never Twice</h1><p class="sub">Three coding agents, one shared memory. Agent A fixes a bug at 09:00; Agent B hits the same bug at 15:00 in a different tool — and <b>searches before solving</b>, reuses the proven fix, and shows its work. Powered by <b>Meko</b> (YugabyteDB) as the context layer: conversations, private→shared memory, knowledge, decision traces, versioned artifacts in one governed datapack.</p>
+<p><button id="run">▶ Run the 3-agent demo</button> <button id="bench">📉 Run token benchmark</button></p>
+<p class="sub" id="mode">Demo mode: local datapack simulation (same code path as the Meko MCP adapter in <code>meko-client.mjs</code> — set <code>MEKO_API_KEY</code> + <code>MEKO_DATAPACK_ID</code> to run against Meko Cloud).</p></header>
+<main>
+<section class="grid" id="kpis"></section>
+<section class="card"><h2>Live agent log</h2><ol id="log"></ol></section>
+<section class="grid"><div class="card"><h2>Decision trace — “why did the agent do that?”</h2><div class="trace" id="trace">Run the demo.</div></div>
+<div class="card"><h2>Token benchmark (measured, reproducible)</h2><div id="benchout">Baseline = stuffing full incident history into every prompt. Never Twice = Meko context_search returns only the relevant slice. Run it — numbers come from the actual payloads in this page, not a slide.</div></div></section>
+<section class="card"><h2>Try it: ask the shared memory</h2>
+<p><input id="q" size="52" value="checkout timeout after deploy"> <button id="ask">context_search</button></p><div id="answer"></div></section>
+<section class="card"><h2>How Meko is used (all five parts)</h2><ul>
+<li><b>Conversations</b> — every agent session is recorded verbatim in the datapack.</li>
+<li><b>Memory private→shared</b> — a fix starts private to Agent A; promotion (with provenance + tests passed) makes it shared knowledge.</li>
+<li><b>Knowledge</b> — runbooks/incident notes hybrid-searched alongside memory.</li>
+<li><b>Decision traces</b> — search hits, relevance scores, chosen fix, rejected alternatives, tokens spent.</li>
+<li><b>Artifacts</b> — the patch + regression test stored as a versioned artifact other agents can apply.</li></ul>
+<p class="sub">Governance: fixes are only promoted after a passing regression test; stale fixes decay and are flagged, never silently trusted. Synthetic incident data in the demo — no customer data.</p></section>
+</main><script src="app.js"></script></body></html>
